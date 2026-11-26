@@ -1,4 +1,4 @@
-# 🌿 AeroHabit – Location- & Lifestyle-Aware Sustainability & Air Quality Advisor
+# 🌿AeroHabit – Location- & Lifestyle-Aware Sustainability & Air Quality Advisor
 
 Built for **PromptWars: Virtual – Challenge 6** (Hack2skill) using **Google Antigravity**.
 
@@ -66,23 +66,9 @@ npm run dev
 npm run build
 ```
 
----
+## 👨‍💻 Author
 
-## 🌐 Deploying for Your Hack2skill Live Demo Link
-
-1. **Vercel (Fastest):**
-   - Push this folder to a GitHub repository.
-   - Go to [vercel.com](https://vercel.com) → **Add New Project** → Import your repo.
-   - Framework Preset: **Vite** (Build Command: `npm run build`, Output Directory: `dist`).
-   - Click **Deploy** and copy your live URL!
-
-2. **Netlify Drop:**
-   - Run `npm run build`.
-   - Drag and drop the generated `dist/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
+**Divyanshu Prajapat** - *B.Tech Student | Cybersecurity & Deep Learning Enthusiast* Focusing on vulnerability analysis, secure architecture, and practical AI applications.
 
 ---
 
-## 📝 Challenge Deliverables Included
-
-- `BLOG_POST.md` — Technical blog article ready for Dev.to / Hashnode / Medium.
-- `LINKEDIN_POST.md` — Build-in-Public LinkedIn post draft.
