@@ -1,6 +1,4 @@
-# 🌿AeroHabit – Location- & Lifestyle-Aware Sustainability & Air Quality Advisor
-
-Built for **PromptWars: Virtual – Challenge 6** (Hack2skill) using **Google Antigravity**.
+# 🌿AeroHabit – Location, Lifestyle-Aware Sustainability & Air Quality Advisor
 
 AeroHabit helps users across Indian cities understand their daily carbon footprint and indoor air quality (IAQ), and provides practical, localized low-emission routines, indoor air quality hacks, and sustainable lifestyle swaps with quantified environmental and financial impact.
 
@@ -72,3 +70,4 @@ npm run build
 
 ---
 
+*Built for **PromptWars: Virtual – Challenge 6** (Hack2skill) using **Google Antigravity**.*
