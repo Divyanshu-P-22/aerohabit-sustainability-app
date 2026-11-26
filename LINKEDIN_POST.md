@@ -15,7 +15,7 @@ So I built **AeroHabit**: a location- and lifestyle-aware sustainability & indoo
 Using Antigravity's agentic workflow and parallel subagents, I went from an empty folder to a full **React 19 + Vite 6 + Tailwind CSS v4** production build in record time—complete with animated SVG AQI gauges, a 5-step lifestyle wizard, and deterministic emission modeling.
 
 🔗 **Live Demo:** [Insert Vercel/Netlify Link]
-💻 **GitHub Repo:** [Insert GitHub Link]
+💻 **GitHub Repo:** https://github.com/Divyanshu-P-22/aerohabit-sustainability-app
 📝 **Technical Deep-Dive:** [Insert Blog Link]
 
 Would love your feedback—which Indian city are you testing first? 👇

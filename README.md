@@ -39,6 +39,8 @@ AeroHabit helps users across Indian cities understand their daily carbon footpri
    - Translates emissions into tangible equivalents: mature trees needed per year, petrol car km equivalent, and LED bulb hours.
    - Simulates a realistic 30% reduction scenario showing annual CO₂ saved, ₹ saved, and tree equivalents, plus a comparison against Indian, Global, and 2030 Sustainable Targets.
 
+- **GitHub Repository:** [https://github.com/Divyanshu-P-22/aerohabit-sustainability-app](https://github.com/Divyanshu-P-22/aerohabit-sustainability-app)
+
 ---
 
 ## 🛠️ Tech Stack
