@@ -14,7 +14,7 @@ So I built **AeroHabit**: a location- and lifestyle-aware sustainability & indoo
 **How I built it with Google Antigravity:**
 Using Antigravity's agentic workflow and parallel subagents, I went from an empty folder to a full **React 19 + Vite 6 + Tailwind CSS v4** production build in record time—complete with animated SVG AQI gauges, a 5-step lifestyle wizard, and deterministic emission modeling.
 
-🔗 **Live Demo:** [Insert Vercel/Netlify Link]
+🔗 **Live Demo:** https://divyanshu-p-22.github.io/aerohabit-sustainability-app/
 💻 **GitHub Repo:** https://github.com/Divyanshu-P-22/aerohabit-sustainability-app
 📝 **Technical Deep-Dive:** [Insert Blog Link]
 

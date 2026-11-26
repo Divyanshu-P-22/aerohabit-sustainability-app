@@ -60,6 +60,6 @@ Building with Google Antigravity turned what usually takes days of boilerplate i
 
 ## 🔗 Links
 
-- **Live Demo:** `[Add your Vercel / Netlify URL here]`
+- **Live Demo:** [https://divyanshu-p-22.github.io/aerohabit-sustainability-app/](https://divyanshu-p-22.github.io/aerohabit-sustainability-app/)
 - **Source Code:** [https://github.com/Divyanshu-P-22/aerohabit-sustainability-app](https://github.com/Divyanshu-P-22/aerohabit-sustainability-app)
 - **Challenge:** PromptWars: Virtual – Challenge 6 (Hack2skill)
