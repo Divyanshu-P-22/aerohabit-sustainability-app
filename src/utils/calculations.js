@@ -11,19 +11,25 @@ import {
 
 /**
  * Calculate daily transport emissions (kg CO2)
+ * @param {string} transportMode
+ * @param {number} dailyKm
+ * @returns {number}
  */
 export function calculateTransportEmissions(transportMode, dailyKm) {
+  const safeKm = Math.max(0, Number(dailyKm) || 0);
   const mode = TRANSPORT_EMISSIONS[transportMode];
   if (!mode) return 0;
-  return mode.factor * dailyKm;
+  return mode.factor * safeKm;
 }
 
 /**
  * Calculate daily diet emissions (kg CO2)
+ * @param {string} dietType
+ * @returns {number}
  */
 export function calculateDietEmissions(dietType) {
   const diet = DIET_EMISSIONS[dietType];
-  if (!diet) return 0;
+  if (!diet) return DIET_EMISSIONS.vegetarian.factor;
   return diet.factor;
 }
 
@@ -60,16 +66,17 @@ export function calculateTotalFootprint(profile) {
   }
 
   const total = transport + diet + energy + cooking;
+  const roundedTotal = Math.round(total * 100) / 100;
 
   return {
-    total: Math.round(total * 100) / 100,
+    total: roundedTotal,
     transport: Math.round(transport * 100) / 100,
     diet: Math.round(diet * 100) / 100,
     energy: Math.round(energy * 100) / 100,
     cooking: Math.round(cooking * 100) / 100,
-    yearly: Math.round(total * 365),
+    yearly: Math.round(roundedTotal * 365),
     // Indian average per capita is ~1.9 tonnes/year = ~5.2 kg/day
-    vsAverage: Math.round(((total / 5.2) * 100) - 100),
+    vsAverage: Math.round(((roundedTotal / 5.2) * 100) - 100),
   };
 }
 

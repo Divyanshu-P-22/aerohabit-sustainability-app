@@ -1,34 +1,50 @@
+import React, { memo } from 'react';
 import { getAQICategory, getSustainabilityGrade } from '../utils/calculations';
-import { getSeasonLabel, TRANSPORT_EMISSIONS, DIET_EMISSIONS } from '../data/constants';
-import { TrendingDown, TrendingUp, Minus, Gauge, Leaf, Wind, Flame, Utensils, Car } from 'lucide-react';
+import { getSeasonLabel } from '../data/constants';
+import { TrendingDown, TrendingUp, Minus, Gauge, Wind, Flame } from 'lucide-react';
 
-function MetricCard({ icon, title, value, unit, color, subtext, delay }) {
+const MetricCard = memo(function MetricCard({ icon, title, value, unit, color, subtext, delay }) {
   return (
-    <div className={`bg-white rounded-2xl border border-slate-100 p-5 shadow-sm hover:shadow-md transition-all animate-slide-up ${delay}`}>
+    <div
+      role="region"
+      aria-label={`${title}: ${value} ${unit}`}
+      className={`bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all animate-slide-up ${delay}`}
+    >
       <div className="flex items-start justify-between mb-3">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${color}`}>
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${color}`} aria-hidden="true">
           {icon}
         </div>
       </div>
-      <div className="text-2xl font-bold text-slate-800 animate-count-up">{value}</div>
-      <div className="text-xs text-slate-500">{unit}</div>
-      <div className="text-sm font-medium text-slate-700 mt-1">{title}</div>
-      {subtext && <div className="text-xs text-slate-400 mt-1">{subtext}</div>}
+      <div className="text-2xl font-black text-slate-900 animate-count-up">{value}</div>
+      <div className="text-xs font-semibold text-slate-600">{unit}</div>
+      <div className="text-sm font-bold text-slate-800 mt-1">{title}</div>
+      {subtext && <div className="text-xs font-medium text-slate-500 mt-1">{subtext}</div>}
     </div>
   );
-}
+});
 
-function BreakdownBar({ label, value, total, color, icon }) {
+const BreakdownBar = memo(function BreakdownBar({ label, value, total, color, icon }) {
   const pct = total > 0 ? (value / total) * 100 : 0;
   return (
     <div className="flex items-center gap-3">
-      <span className="text-lg w-6 text-center">{icon}</span>
+      <span className="text-lg w-6 text-center" role="img" aria-label={label}>
+        {icon}
+      </span>
       <div className="flex-1">
         <div className="flex justify-between text-xs mb-1">
-          <span className="font-medium text-slate-600">{label}</span>
-          <span className="text-slate-500">{value.toFixed(1)} kg ({pct.toFixed(0)}%)</span>
+          <span className="font-bold text-slate-700">{label}</span>
+          <span className="text-slate-600 font-semibold">
+            {value.toFixed(1)} kg ({pct.toFixed(0)}%)
+          </span>
         </div>
-        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+        <div
+          role="progressbar"
+          aria-valuenow={Math.round(pct)}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label={`${label} represents ${pct.toFixed(0)}% of total daily emissions`}
+          className="h-2.5 bg-slate-100 rounded-full overflow-hidden"
+        >
           <div
             className="h-full rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${pct}%`, backgroundColor: color }}
@@ -37,17 +53,29 @@ function BreakdownBar({ label, value, total, color, icon }) {
       </div>
     </div>
   );
-}
+});
 
-function AQIGauge({ value, label, size = 'lg' }) {
+const AQIGauge = memo(function AQIGauge({ value, label, size = 'lg' }) {
   const category = getAQICategory(value);
   const angle = Math.min((value / 500) * 180, 180);
   const isLg = size === 'lg';
 
   return (
-    <div className="flex flex-col items-center">
+    <div
+      role="meter"
+      aria-valuenow={value}
+      aria-valuemin="0"
+      aria-valuemax="500"
+      aria-label={`${label}: ${value} AQI, categorized as ${category.label}`}
+      className="flex flex-col items-center"
+    >
       <div className={`relative ${isLg ? 'w-40 h-20' : 'w-28 h-14'}`}>
-        <svg className="w-full h-full" viewBox="0 0 160 80">
+        <svg
+          className="w-full h-full"
+          viewBox="0 0 160 80"
+          role="img"
+          aria-hidden="true"
+        >
           {/* Background arc */}
           <path
             d="M 10 75 A 65 65 0 0 1 150 75"
@@ -81,39 +109,48 @@ function AQIGauge({ value, label, size = 'lg' }) {
         </svg>
       </div>
       <div className="text-center -mt-1">
-        <div className={`font-bold ${isLg ? 'text-3xl' : 'text-xl'}`} style={{ color: category.color }}>
+        <div className={`font-black ${isLg ? 'text-3xl' : 'text-xl'}`} style={{ color: category.color }}>
           {value}
         </div>
-        <div className={`font-semibold ${isLg ? 'text-sm' : 'text-xs'}`} style={{ color: category.color }}>
+        <div className={`font-bold ${isLg ? 'text-sm' : 'text-xs'}`} style={{ color: category.color }}>
           {category.label}
         </div>
-        <div className="text-xs text-slate-400">{label}</div>
+        <div className="text-xs font-semibold text-slate-500">{label}</div>
       </div>
     </div>
   );
-}
+});
 
 export default function Dashboard({ profile, footprint, indoorAQI, outdoorAQI, sustainabilityScore, season }) {
   const grade = getSustainabilityGrade(sustainabilityScore);
   const vsAvg = footprint.vsAverage;
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-8 animate-fade-in" aria-live="polite">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">
+          <h3 className="text-2xl font-bold text-slate-900">
             Your Sustainability Dashboard
-          </h2>
-          <p className="text-slate-500 text-sm mt-1">
+          </h3>
+          <p className="text-slate-600 text-sm font-medium mt-1">
             📍 {profile.city?.name}, {profile.city?.zone} • {getSeasonLabel(season)}
           </p>
         </div>
         {/* Sustainability Score Badge */}
-        <div className="flex items-center gap-3 px-5 py-3 rounded-2xl border-2 shadow-lg animate-pulse-glow" style={{ borderColor: grade.color, backgroundColor: `${grade.color}10` }}>
-          <div className="text-4xl font-black" style={{ color: grade.color }}>{grade.grade}</div>
+        <div
+          role="status"
+          aria-label={`Overall Sustainability Grade ${grade.grade}, score ${sustainabilityScore} out of 100`}
+          className="flex items-center gap-3 px-5 py-3 rounded-2xl border-2 shadow-lg animate-pulse-glow"
+          style={{ borderColor: grade.color, backgroundColor: `${grade.color}15` }}
+        >
+          <div className="text-4xl font-black" style={{ color: grade.color }}>
+            {grade.grade}
+          </div>
           <div>
-            <div className="text-sm font-bold" style={{ color: grade.color }}>{grade.label}</div>
-            <div className="text-xs text-slate-500">Score: {sustainabilityScore}/100</div>
+            <div className="text-sm font-bold" style={{ color: grade.color }}>
+              {grade.label}
+            </div>
+            <div className="text-xs font-semibold text-slate-600">Score: {sustainabilityScore}/100</div>
           </div>
         </div>
       </div>
@@ -131,14 +168,18 @@ export default function Dashboard({ profile, footprint, indoorAQI, outdoorAQI, s
         />
         <MetricCard
           icon={
-            vsAvg <= 0 ? <TrendingDown className="w-5 h-5 text-white" /> :
-            vsAvg > 0 ? <TrendingUp className="w-5 h-5 text-white" /> :
-            <Minus className="w-5 h-5 text-white" />
+            vsAvg <= 0 ? (
+              <TrendingDown className="w-5 h-5 text-white" />
+            ) : vsAvg > 0 ? (
+              <TrendingUp className="w-5 h-5 text-white" />
+            ) : (
+              <Minus className="w-5 h-5 text-white" />
+            )
           }
-          title="vs Indian Average"
+          title="vs National Average"
           value={`${vsAvg > 0 ? '+' : ''}${vsAvg}%`}
           unit="compared to 5.2 kg/day avg"
-          color={vsAvg <= 0 ? 'bg-emerald-500' : 'bg-amber-500'}
+          color={vsAvg <= 0 ? 'bg-emerald-600' : 'bg-amber-500'}
           subtext={vsAvg <= 0 ? 'Below average — great!' : 'Above average — room to improve'}
           delay="stagger-2"
         />
@@ -147,7 +188,7 @@ export default function Dashboard({ profile, footprint, indoorAQI, outdoorAQI, s
           title="Indoor Air Quality"
           value={indoorAQI}
           unit="AQI (estimated)"
-          color={indoorAQI <= 100 ? 'bg-emerald-500' : indoorAQI <= 200 ? 'bg-amber-500' : 'bg-rose-500'}
+          color={indoorAQI <= 100 ? 'bg-emerald-600' : indoorAQI <= 200 ? 'bg-amber-500' : 'bg-rose-500'}
           subtext={getAQICategory(indoorAQI).label}
           delay="stagger-3"
         />
@@ -156,29 +197,29 @@ export default function Dashboard({ profile, footprint, indoorAQI, outdoorAQI, s
           title="Outdoor AQI"
           value={outdoorAQI}
           unit={`${profile.city?.name || 'City'} current est.`}
-          color={outdoorAQI <= 100 ? 'bg-sky-500' : outdoorAQI <= 200 ? 'bg-amber-500' : 'bg-rose-500'}
+          color={outdoorAQI <= 100 ? 'bg-sky-600' : outdoorAQI <= 200 ? 'bg-amber-500' : 'bg-rose-500'}
           subtext={getAQICategory(outdoorAQI).label}
           delay="stagger-4"
         />
       </div>
 
-      {/* AQI Gauges */}
+      {/* Dual AQI Gauges */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm text-center">
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">🌬️ Outdoor Air Quality</h3>
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm text-center">
+          <h4 className="text-sm font-bold text-slate-800 mb-4">🌬️ Outdoor Air Quality</h4>
           <AQIGauge value={outdoorAQI} label={`${profile.city?.name || 'Your City'}`} />
-          <p className="text-xs text-slate-400 mt-3">{getAQICategory(outdoorAQI).advice}</p>
+          <p className="text-xs font-medium text-slate-600 mt-3">{getAQICategory(outdoorAQI).advice}</p>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm text-center">
-          <h3 className="text-sm font-semibold text-slate-700 mb-4">🏠 Indoor Air Quality</h3>
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm text-center">
+          <h4 className="text-sm font-bold text-slate-800 mb-4">🏠 Estimated Indoor Air Quality</h4>
           <AQIGauge value={indoorAQI} label="Your Home" />
-          <p className="text-xs text-slate-400 mt-3">{getAQICategory(indoorAQI).advice}</p>
+          <p className="text-xs font-medium text-slate-600 mt-3">{getAQICategory(indoorAQI).advice}</p>
         </div>
       </div>
 
       {/* Emissions Breakdown */}
-      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
-        <h3 className="text-lg font-bold text-slate-800 mb-5">🔥 Emissions Breakdown</h3>
+      <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <h4 className="text-lg font-bold text-slate-900 mb-5">🔥 Emissions Breakdown</h4>
         <div className="space-y-4">
           <BreakdownBar label="Transport" value={footprint.transport} total={footprint.total} color="#f43f5e" icon="🚗" />
           <BreakdownBar label="Diet & Food" value={footprint.diet} total={footprint.total} color="#f59e0b" icon="🍽️" />
@@ -186,8 +227,8 @@ export default function Dashboard({ profile, footprint, indoorAQI, outdoorAQI, s
           <BreakdownBar label="Cooking Fuel" value={footprint.cooking} total={footprint.total} color="#8b5cf6" icon="🔥" />
         </div>
         <div className="mt-5 pt-4 border-t border-slate-100 flex justify-between text-sm">
-          <span className="font-semibold text-slate-700">Total Daily Emissions</span>
-          <span className="font-bold text-rose-600">{footprint.total.toFixed(1)} kg CO₂</span>
+          <span className="font-bold text-slate-800">Total Daily Emissions</span>
+          <span className="font-black text-rose-600">{footprint.total.toFixed(1)} kg CO₂</span>
         </div>
       </div>
     </div>
