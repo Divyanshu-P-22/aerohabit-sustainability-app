@@ -98,7 +98,7 @@ export default function IndoorAirHacks({ indoorAQI, outdoorAQI }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Hack selector list */}
-        <div className="space-y-3">
+        <div className="space-y-3" role="tablist" aria-label="Indoor air hacks selector">
           {HACKS_DATA.map((hack) => {
             const isSelected = selectedHack.id === hack.id;
             const isDone = completedHacks[hack.id];
@@ -106,7 +106,7 @@ export default function IndoorAirHacks({ indoorAQI, outdoorAQI }) {
             return (
               <button
                 key={hack.id}
-                onClick={() => setSelectedHack(hack)}
+                role="tab" id={`hack-tab-${hack.id}`} aria-selected={isSelected} aria-controls={`hack-panel-${hack.id}`} onClick={() => setSelectedHack(hack)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all text-slate-800 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none ${
                   isSelected
                     ? 'bg-white border-emerald-500 shadow-md ring-2 ring-emerald-500/20'
@@ -142,7 +142,7 @@ export default function IndoorAirHacks({ indoorAQI, outdoorAQI }) {
         </div>
 
         {/* Selected Hack Deep Dive */}
-        <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 md:p-8 shadow-sm flex flex-col justify-between">
+        <div role="tabpanel" id={`hack-panel-${selectedHack.id}`} aria-labelledby={`hack-tab-${selectedHack.id}`} className="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 md:p-8 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>

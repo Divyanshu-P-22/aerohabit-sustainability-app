@@ -118,8 +118,9 @@ export function calculateIndoorAQI(outdoorAQI, indoorFactors) {
  * Get AQI category info
  */
 export function getAQICategory(aqi) {
+  const safeAQI = Math.max(0, Number(aqi) || 0);
   for (const cat of AQI_CATEGORIES) {
-    if (aqi >= cat.min && aqi <= cat.max) return cat;
+    if (safeAQI >= cat.min && safeAQI <= cat.max) return cat;
   }
   return AQI_CATEGORIES[AQI_CATEGORIES.length - 1];
 }
